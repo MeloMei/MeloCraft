@@ -11,9 +11,10 @@ description: Melo's high-bar aesthetic constitution, named theme tokens, motion 
 
 | 任务场景 | 必读文件 |
 | :--- | :--- |
-| 任何 UI 设计、前端实现、美学审阅 | [taste/manifesto.md](taste/manifesto.md)（先看总纲与黑名单） |
-| 涉及动画、弹窗、展开、手势、状态切换、加载体验 | [motion/principles.md](motion/principles.md)（5 条动效硬红线 + 交互体感词典） |
+| 任何 UI 设计、前端实现、美学审阅 | [taste/manifesto.md](taste/manifesto.md)（先看总纲、光学排版底线与黑名单） |
+| 涉及动画、弹窗、展开、手势、滑块、状态切换、加载体验 | [motion/principles.md](motion/principles.md)（5 条动效红线 + 体感词典 + 微观手势精度） |
 | 需要「纸与墨」极简阅读/文档/桌面工具美学 | [taste/themes/ink-paper.md](taste/themes/ink-paper.md)（含墨底插画羽化遮罩原语） |
+| 需要液态玻璃/折射控件（工具栏、滑块、开关、浮层） | [components/liquid-glass.md](components/liquid-glass.md)（开源原件复用原则 + 5 条防滥用红线） |
 | 查阅某条灵感的原始出处与取舍理由 | `intake/` 目录下对应卡片 |
 
 ## 铁律速览（不读细则也绝不能破）
