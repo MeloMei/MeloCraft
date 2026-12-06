@@ -1,9 +1,10 @@
 # 动效与交互体感原则（Motion & Interaction Feel）
 
-本文件合并三份核心方法论作为所有前端与客户端开发的硬性约束：
+本文件合并四份核心方法论作为所有前端与客户端开发的硬性约束：
 1. **连续性 5 条红线**（来自 `@ZacharyZhang` 2026-12-02，详见 [intake/2026-12-06-zachary-continuity.md](../intake/2026-12-06-zachary-continuity.md)）
 2. **交互体感词典与系统底线**（来自 `@poteto` / `@chasen_liao` 2026-12-04，详见 [intake/2026-12-06-poteto-12-words.md](../intake/2026-12-06-poteto-12-words.md)）
 3. **手势与控件微观手感**（精选自 `@JaceSpidoodle` 2026-12-06，详见 [intake/2026-12-06-jace-ux-vocab.md](../intake/2026-12-06-jace-ux-vocab.md)）
+4. **高频动效决策与触发克制**（精选自 `emilkowalski/skills` 2026-12-06，详见 [intake/2026-12-06-stopslop-7-skills.md](../intake/2026-12-06-stopslop-7-skills.md)）
 
 ---
 
@@ -21,6 +22,13 @@
    - 窗口 resize 与响应式断点切换**禁止加动画**；桌面端不缩整窗、悬停不移布局、动画中点击热区不漂移；
    - 高频工具采用**临界阻尼零超调** `cubic-bezier(0.22, 1, 0.36, 1)`（桌面微交互 `150–250ms`，移动 `180–280ms`），不照搬展示型 `450–700ms` 慢动画；
    - 必须响应 `prefers-reduced-motion: reduce`（关闭位移缩放，保留 `~150ms` 柔和淡入淡出）。
+
+### 补充 4 条高频动效决策铁律（Emil 准则）
+
+- **高频与键盘触发零动画（Raycast 原则）**：每天触发 100+ 次或由快捷键唤起的动作（命令面板、快速切换、高频列表导航）**永远不加动画**；动画会让高频动作显慢、显脱节。
+- **绝不从 `scale(0)` 凭空出现**：浮层、菜单与卡片入场一律从 `scale(0.95) + opacity: 0` 起步（现实世界没有物体从 0 像素炸出来）。
+- **按钮 `:active` 必给微按压**：可点击按钮按下瞬时给 `transform: scale(0.97)`，手才能真实摸出响应。
+- **Popover 锚定触发点缩放**：下拉菜单与 Popover 的 `transform-origin` 必须指向触发按钮方向；只有全屏居中 Modal 才从正中缩放。
 
 ---
 
