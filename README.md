@@ -1,0 +1,15 @@
+# MeloCraft
+
+A personal, high-bar design system, aesthetic constitution, motion specification, and reusable UI primitive vault shared across AI coding runtimes (Claude Code, Codex, Antigravity, Pi).
+
+## Structure
+
+- [SKILL.md](SKILL.md) — Lightweight cross-runtime skill entry (progressive loading, zero idle context bloat).
+- [taste/manifesto.md](taste/manifesto.md) — Core aesthetic principles, high-bar curation gate, and anti-pattern blacklist.
+- [taste/themes/](taste/themes/) — Curated named theme genes with exact tokens and platform primitives (starting with [Paper & Ink](taste/themes/ink-paper.md)).
+- [motion/principles.md](motion/principles.md) — Five non-negotiable continuity & performance redlines plus the interaction-feel lexicon.
+- [intake/](intake/) — Structured distillation notes for every external design/UX inspiration fed into the vault.
+
+## Philosophy
+
+Only truly distinctive, high-craft taste enters the vault—no filler, no AI-template clichés, no dead pure-black surfaces, and no unverified motion. Every entry turns subjective "this feels great" into concrete tokens, physics, and reviewable redlines.

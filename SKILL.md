@@ -1,0 +1,25 @@
+---
+name: melo-craft
+description: Melo's high-bar aesthetic constitution, named theme tokens, motion & interaction-feel principles, and reusable UI primitives shared across Codex, Claude Code, Antigravity, and Pi. Load whenever designing, implementing, or aesthetically reviewing frontend UI, animations, themes, or interaction details.
+---
+
+# MeloCraft — 跨 Runtime 审美与交互资产库
+
+本仓库是 Melo 的私有设计、审美、动效与交互资产单一真源，供 T3 Code 内所有 Agent Runtime（Claude Code、Codex、Antigravity、Pi）在前端/UI/动效/美学审阅任务中按需读取。
+
+## 何时加载 & 按场景读哪一份（省上下文，不要全量读）
+
+| 任务场景 | 必读文件 |
+| :--- | :--- |
+| 任何 UI 设计、前端实现、美学审阅 | [taste/manifesto.md](taste/manifesto.md)（先看总纲与黑名单） |
+| 涉及动画、弹窗、展开、手势、状态切换、加载体验 | [motion/principles.md](motion/principles.md)（5 条动效硬红线 + 交互体感词典） |
+| 需要「纸与墨」极简阅读/文档/桌面工具美学 | [taste/themes/ink-paper.md](taste/themes/ink-paper.md)（含墨底插画羽化遮罩原语） |
+| 查阅某条灵感的原始出处与取舍理由 | `intake/` 目录下对应卡片 |
+
+## 铁律速览（不读细则也绝不能破）
+
+1. **宁缺毋滥**：只有真正惊艳、经 Melo 明确认可的审美与原语才能收录进正库；“做得还行”的日常产出不充数。
+2. **绝不交付廉价 AI 模板味**：禁止纯黑 `#000000`、禁止蓝黑青红赛博渐变、禁止框套框套娃、禁止在界面里塞“演示/模拟/Mock/Demo”文案。
+3. **静态稿不算完稿**：凡涉及状态切换、展开、弹窗、跳转，必须写清共享元素与进出逆路径。
+4. **动效 5 红线**：防重影（旧前 30% 退、新过半再进）、防跳变（首尾帧零像素重合）、防掉帧（仅动 `transform`/`opacity`）、防锁死（随时可中途打断）、桌面克制（resize 无动画、不缩整窗、悬停不移布局）+ 支持 `Reduce Motion`。
+5. **交互体感优先**：优先用 `Optimistic UI`（先亮后兜底）、`Coyote Time`（操作宽容窗）、`Hitstop`（关键达成瞬间的轻顿/震动）、`Progressive Disclosure`（首屏克制，复杂项按需露）和 `Information Scent`（用用户脑子里的词）。
