@@ -1,0 +1,26 @@
+# 组件原语与交互范式：AI Agent 界面（5 条核心模式）
+
+- **来源提炼**：从 `uistacks.dev`（`nazmijavier/uistacks`）4 组 Agent 交互录屏 + MIT 免费组件 `approval-request` 抽离交互结构（只吸收交互范式，不照搬其暗色灰卡片皮肤，详见 [intake/2026-12-08-uistacks-agent-ui.md](../intake/2026-12-08-uistacks-agent-ui.md)），同时落地此前留档的 **Trust Calibration（信任校准）**、**Adjustable Autonomy（可调节自主性）** 与 **Mixed-Initiative（混合主动性）**。
+- **适用场景**：AI Chat、多 Agent 编排面板、MCP/工具配置页、任务执行进度与审批流、运行链路 Trace 面板。
+
+---
+
+## 五条核心交互模式（设计 AI 界面必对照）
+
+| 模式 | 核心痛点 | 正确交互结构 |
+| :--- | :--- | :--- |
+| **1. 执行前亮账单（Plan-Before-Run）** | Agent 一上来就盲跑黑盒，用户不知道要干多久、花多少、改不了计划 | 先流式列出编号步骤 + 来源数 + 底部预估耗时/消耗（如 `~10 min · 30 credits`）+ `Edit plan`；启动后主按钮**原位切换为 `Stop`**，运行中高亮当前步、已完成步收成绿勾 |
+| **2. 拓扑按需点亮（Focus-Path Topology）** | 多 Agent + 多工具连线一多直接变成意大利面，看不清谁卡住了 | 全图默认低噪中性灰；点中任一 Agent **只点亮其上下游调用路径**，底部抽屉原位切出该 Agent 的状态、实时频率与卡点（如琥珀灯 `Needs you` + 就地处理按钮） |
+| **3. 共享时间轴瀑布（Live Trace Waterfall）** | 文本日志看不出并发关系，也不知道慢在哪一步、钱烧在哪 | 顶部 `Duration / Cost / Tokens / Tool calls` 用 `tabular-nums` 实时跳动；下方用**同一时间轴 + 推进竖线**实时拉长各 Agent 与子工具耗时条 |
+| **4. 诚实连接态控件（Honest Action-State）** | 工具/MCP 没登录或报错时仍显示假开关或死转圈 | **状态直接决定控件形态**：已连给开关；未登录把开关位换成 `Sign in`；超时明确写原因（如 `Timed out after 10 s`）并换成 `Retry`；展开后按单工具粒度标 `Read only` 与写权限分开勾选 |
+| **5. 高危动作原位审批（In-Place Approval）** | 全屏大弹窗打断心流，且只写“确定吗”不交代风险后果 | 卡片内写清风险等级、不可逆红字警告与过期倒计时，给 `Allow once / Deny`；决策后**原位平滑收敛成结果态**，留在时间线里可回溯 |
+
+---
+
+## 免费开源参考原件（可选复用）
+
+- 若 React 19 + Tailwind v4 项目需要即用型原位审批卡，可直接引入 MIT 免费单件（**切勿安装商业库的全量推销 Skill / MCP**）：
+  ```bash
+  npx shadcn add https://uistacks.dev/r/approval-request
+  ```
+- 非 React 或自定义审美（如 Paper & Ink）直接按上表 5 条结构自绘，不受暗色皮肤束缚。

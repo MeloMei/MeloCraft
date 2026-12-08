@@ -15,6 +15,7 @@ description: Melo's high-bar aesthetic constitution, named theme tokens, motion 
 | 涉及动画、弹窗、展开、手势、滑块、状态切换、加载体验 | [motion/principles.md](motion/principles.md)（5 条动效红线 + 体感词典 + 微观手势精度） |
 | 需要「纸与墨」极简阅读/文档/桌面工具美学 | [taste/themes/ink-paper.md](taste/themes/ink-paper.md)（含墨底插画羽化遮罩原语） |
 | 需要液态玻璃/折射控件（工具栏、滑块、开关、浮层） | [components/liquid-glass.md](components/liquid-glass.md)（开源原件复用原则 + 5 条防滥用红线） |
+| 设计 AI Chat、多 Agent 编排、MCP/工具配置、Trace 或审批流 | [components/agent-ui-patterns.md](components/agent-ui-patterns.md)（5 条 AI Agent 核心交互模式） |
 | 查阅某条灵感的原始出处与取舍理由 | `intake/` 目录下对应卡片 |
 
 ## 铁律速览（不读细则也绝不能破）

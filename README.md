@@ -8,7 +8,7 @@ A personal, high-bar design system, aesthetic constitution, motion specification
 - [taste/manifesto.md](taste/manifesto.md) — Core aesthetic principles, high-bar curation gate, and anti-pattern blacklist.
 - [taste/themes/](taste/themes/) — Curated named theme genes with exact tokens and platform primitives (starting with [Paper & Ink](taste/themes/ink-paper.md)).
 - [motion/principles.md](motion/principles.md) — Five non-negotiable continuity & performance redlines, interaction-feel lexicon, and micro-interaction precision.
-- [components/](components/) — Curated reusable UI primitives and restraint rules (starting with [Liquid Glass](components/liquid-glass.md)).
+- [components/](components/) — Curated reusable UI primitives and restraint rules ([Liquid Glass](components/liquid-glass.md), [AI Agent UI Patterns](components/agent-ui-patterns.md)).
 - [intake/](intake/) — Structured distillation notes for every external design/UX inspiration fed into the vault.
 
 ## Philosophy
