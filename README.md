@@ -6,7 +6,7 @@ A personal, high-bar design system, aesthetic constitution, motion specification
 
 - [SKILL.md](SKILL.md) — Lightweight cross-runtime skill entry (progressive loading, zero idle context bloat).
 - [taste/manifesto.md](taste/manifesto.md) — Core aesthetic principles, high-bar curation gate, and anti-pattern blacklist.
-- [taste/themes/](taste/themes/) — Curated named theme genes with exact tokens and platform primitives (starting with [Paper & Ink](taste/themes/ink-paper.md)).
+- [taste/themes/](taste/themes/) — Curated named theme genes with exact tokens and platform primitives ([Paper & Ink](taste/themes/ink-paper.md), [Obsidian Signal](taste/themes/obsidian-signal.md)).
 - [taste/materials/](taste/materials/) — Zero-dependency surface recipes (starting with [Glass & Metal CSS materials](taste/materials/glass-metal.md)).
 - [motion/principles.md](motion/principles.md) — Five non-negotiable continuity & performance redlines, interaction-feel lexicon, and micro-interaction precision.
 - [components/](components/) — Curated reusable UI primitives and restraint rules ([Liquid Glass](components/liquid-glass.md), [AI Agent UI Patterns](components/agent-ui-patterns.md)).
