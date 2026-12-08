@@ -1,10 +1,11 @@
 # 动效与交互体感原则（Motion & Interaction Feel）
 
-本文件合并四份核心方法论作为所有前端与客户端开发的硬性约束：
+本文件合并五份核心方法论作为所有前端与客户端开发的硬性约束：
 1. **连续性 5 条红线**（来自 `@ZacharyZhang` 2026-12-02，详见 [intake/2026-12-06-zachary-continuity.md](../intake/2026-12-06-zachary-continuity.md)）
 2. **交互体感词典与系统底线**（来自 `@poteto` / `@chasen_liao` 2026-12-04，详见 [intake/2026-12-06-poteto-12-words.md](../intake/2026-12-06-poteto-12-words.md)）
 3. **手势与控件微观手感**（精选自 `@JaceSpidoodle` 2026-12-06，详见 [intake/2026-12-06-jace-ux-vocab.md](../intake/2026-12-06-jace-ux-vocab.md)）
 4. **高频动效决策与触发克制**（精选自 `emilkowalski/skills` 2026-12-06，详见 [intake/2026-12-06-stopslop-7-skills.md](../intake/2026-12-06-stopslop-7-skills.md)）
+5. **高阶动效工程手法与 MIT 标本索引**（精选自 `yogupro/open-motion` 2026-12-08，详见 [intake/2026-12-08-open-motion.md](../intake/2026-12-08-open-motion.md)）
 
 ---
 
@@ -29,6 +30,13 @@
 - **绝不从 `scale(0)` 凭空出现**：浮层、菜单与卡片入场一律从 `scale(0.95) + opacity: 0` 起步（现实世界没有物体从 0 像素炸出来）。
 - **按钮 `:active` 必给微按压**：可点击按钮按下瞬时给 `transform: scale(0.97)`，手才能真实摸出响应。
 - **Popover 锚定触发点缩放**：下拉菜单与 Popover 的 `transform-origin` 必须指向触发按钮方向；只有全屏居中 Modal 才从正中缩放。
+
+### 高阶动效工程手法（实现复杂微交互时优先采用）
+
+- **`clip-path` 拉窗帘式零重排裁剪**：进度条/能量轨的填充层固定 `inset: 0` 100% 宽度，只动 `clip-path: inset(...)` 裁剪右侧——零 Layout 回流、内部 `<canvas>` 不反复重建帧缓冲、内部粒子坐标稳定不被挤压。
+- **WebGL 明度层与 CSS 品牌色解耦**：上层 WebGL 光场设 `mix-blend-mode: luminosity` + `isolation: isolate` 只提供动态明度，下层 CSS 锁品牌色相与饱和度（换肤不改 shader，降级不白屏）；暗色细渐变叠极轻高频胶片噪点（Dithering）消除 8-bit 色带。
+- **无限循环流光零冷启动**：循环粒子/流光用负 `animation-delay`（`i * period / N - duration`）错开相位，首帧展开即满轨自然流动，绝不从空白慢慢爬入。
+- **MIT 开源微交互参考标本库**：需要磁吸 Before/After、液化边缘吸附、折痕暂停进度线、物理触感按钮或语音光粒时，优先参考 [yogupro/open-motion](https://github.com/yogupro/open-motion)（MIT 零依赖单文件 HTML + 原理速查手册），不闭门造车。
 
 ---
 
