@@ -33,7 +33,7 @@
 | :--- | :--- | :--- |
 | **Optical Alignment（光学对齐）** | 视觉重心居中 ≠ 外框几何像素居中 | 播放三角放进圆按钮里向右微偏 `1–2px`；**图文按钮的图标一侧少给 `2px` padding**（`icon-side = text-side - 2px`） |
 | **Concentric Radius（同心圆角）** | 嵌套容器绝不能内外用同一个圆角值 | 严格遵守 **`内圆角 = 外圆角 - padding`**（如外 `16px`、内边距 `8px`，内必为 `8px`），消除拐角视觉歪斜 |
-| **Icon Weight & State（图标工艺）** | 图标要和旁边文字一样重，状态切换有明确形态语言 | Regular（400）正文配 `1.5px` 线宽、Medium/Semibold（500–600）配 `2px`、Bold 配 `2.5px`；**默认态用线性（Outline），选中/激活态切面性（Fill）** |
+| **Icon Weight & State（图标工艺与选型）** | 图标要和旁边文字一样重，状态切换有明确形态语言 | Regular（400）正文配 `1.5px` 线宽、Medium/Semibold（500–600）配 `2px`、Bold 配 `2.5px`；**默认态用线性（Outline），选中/激活态切面性（Fill）**；Web/shadcn 首选 MIT 开源 [Keyline Icons](https://keylineicons.com)（同 `24×24` 网格提供 `stroke/two-tone/duotone/fill × rounded/sharp`，硬朗/纸墨风用 `sharp`，柔和界面用 `rounded`），原生 Apple 优先 `SF Symbols` |
 | **Text Wrapping（防孤字换行）** | 标题不能长短失衡，段落末尾不挂孤零零一个字 | 短标题（≤6 行）用 `text-wrap: balance`，短段落/说明文字用 `text-wrap: pretty`（10 行以上长文跳过省开销） |
 | **Tabular Numerals（等宽数字）** | 动态跳动的数字绝不能把整行顶得左右晃 | 计时器、进度百分比、音量/亮度值、价格与表格数字必须开启 `font-variant-numeric: tabular-nums`（SwiftUI 用 `.monospacedDigit()`） |
 | **Baseline Alignment（基线对齐）** | 大号数值配小号单位要站在同一条地平线上 | 如 `52.1 km`、`16°`、`¥128/月` 必须按文字基线对齐，禁止粗暴底部对齐或垂直居中浮空 |
