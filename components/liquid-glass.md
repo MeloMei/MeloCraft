@@ -40,8 +40,20 @@ npx shadcn@latest add https://liquidglass.onemorethink.dev/r/liquid-glass.json
 
 ---
 
-## 3. 非 React / 原生平台（macOS / iOS）心智迁移
+## 3. macOS 26+ 原生 SwiftUI 液态玻璃工程红线（非 Web 路径）
 
-原生平台不强搬 WebGL2 实现，而是遵循平台原生材质（SwiftUI `.glassEffect` / `.ultraThinMaterial`）并迁移上述两条核心交互法则：
-- **动静分离**：静止态保持高可读性与干净边界，只在按压、拖拽或选中态移动过程中短暂触发放大、透镜提亮或形态融合；
-- **边界诚实**：玻璃只留在浮起的操作层，内容底板始终稳重清晰。
+- **参考开源规范**：[Duoasa/Liquid-Glass-Design-Spec](https://github.com/Duoasa/Liquid-Glass-Design-Spec)（MIT，从 QuotaView 实战抽离，详见 [intake/2026-12-10-duoasa-macos-liquid-glass.md](../intake/2026-12-10-duoasa-macos-liquid-glass.md)）
+- **核心架构**：遵循原生 SwiftUI `.glassEffect` + AppKit 透明窗路径，绝不搬 WebGL2 进原生 App；严格分清**前景交互玻璃层**与**背景承托层**（`Layer 4 交互玻璃控件` → `Layer 3 哑光暗色内嵌阅读卡 + 0.5pt 发丝线` → `Layer 2 折射底源` → `Layer 1 窗体磨砂底座`）。
+
+### 五条原生避坑铁律
+1. **WindowServer 解析 SDF 规则（杜绝底角过曝亮点与锯齿毛边）**：传入 `.glassEffect(_, in: shape)` 的 `shape` **必须是 SwiftUI 原生解析形状**（`RoundedRectangle(cornerRadius: r, style: .continuous)` / `Capsule(style: .continuous)` / `Circle()`），**绝不传自定义 `Path`**；带刘海/耳廓的异形壳体必须拆分为“原生连续圆角玻璃主体 + 独立纯黑矢量耳廓”。
+2. **禁止玻璃叠玻璃（No Glass-on-Glass）**：长文本与阅读内容容器必须用单层哑光暗色内嵌卡 + `0.5pt` 发丝线，绝不在玻璃里再套一层玻璃或亮灰边框；并排 2 个及以上玻璃按钮必包 `GlassEffectContainer(spacing: 8–10)`。
+3. **macOS 27 深色染色防发浑（分离合成）**：极暗色卡片先 `.background { outline.fill(tint) }` 铺纯底色，再在外层叠 `.glassEffect(.clear, in: outline)`，避免直接 `.regular.tint(nearBlack)` 发灰发浑。
+4. **顶置面板黑边羽化梯度**：紧贴屏幕顶边或刘海的 `.clear` 清透玻璃面板，上方叠自上而下的平滑深色羽化渐变（起始黑度、锚定长度、过渡曲线可调，底部留 `~0.18` 轻底染保亮壁纸文字可读），消除顶部硬折线。
+5. **四态降级必须齐全（严禁只写 macOS 26 分支）**：
+   - `macOS 26+` 正常态：原生 `.glassEffect(.clear / .regular)`（高对比模式下补 `0.5pt` 描边）；
+   - `macOS 14–15` 回退：清透面用 `.ultraThinMaterial`，常规面用 `.regularMaterial` + `0.5pt` 轻描边；
+   - `reduceTransparency` / 关闭玻璃：实心底填充 + `0.5pt` 描边；
+   - `reduceMotion`：材质不变，hover/press 缩放锁死 `1.0`、过渡传 `nil`。
+
+> 独立 `NSWindow` / `NSHostingController` 根视图需显式传递 `colorScheme` 与玻璃激活环境键，防止非激活窗口玻璃熄灭；直接漂浮在清透玻璃上的文字/图标叠极轻阴影（暗底 `black 0.32, radius 2, y 0.5`）保可读。
