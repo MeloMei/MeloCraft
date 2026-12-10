@@ -14,4 +14,4 @@
 - **禁 AI 罐头人名与多余废话** → [taste/manifesto.md](../taste/manifesto.md) 第 3 节黑名单
 
 ## 刻意不放进全局宪法的个人偏好
-- 其个人 `Design DNA` 里的纯白极简约束（禁米白底、禁分割线、禁全大写）属于单一消费级 iOS App 风格取向，不适合写死成全站宪法（会与 [Paper & Ink](../taste/themes/ink-paper.md) 及 [Obsidian Signal](../taste/themes/obsidian-signal.md) 冲突）；若后续采用，只作为独立命名主题收录，不覆盖全局。
+- 其个人 `Design DNA` 里的纯白极简约束（禁米白底、禁分割线、禁全大写）属于单一消费级 iOS App 风格取向，不适合写死成全站宪法（会与 [Obsidian Signal](../taste/themes/obsidian-signal.md) 冲突）；若后续采用，只作为独立命名主题收录，不覆盖全局。

@@ -25,4 +25,4 @@
   ```bash
   npx shadcn add https://uistacks.dev/r/approval-request
   ```
-- 非 React 或自定义审美（如 Paper & Ink）直接按上表 5 条结构自绘，不受暗色皮肤束缚。
+- 非 React 或其他自定义主题直接按上表 7 条结构自绘，不受暗色皮肤束缚。
