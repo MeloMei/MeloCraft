@@ -2,7 +2,7 @@
 
 - **来源灵感**：[@desdivj — Animated Micro Widgets](https://x.com/desdivj/status/2129192233660563638)（2026-12-05，详见 [intake/2026-12-08-desdivj-obsidian-signal.md](../../intake/2026-12-08-desdivj-obsidian-signal.md)）
 - **适用场景**：硬件伴侣 App、专注计时器、桌面小组件、状态监控与遥控器、开发者精密仪表盘、高信号密度移动端卡片。
-- **与 Paper & Ink 的分工**：[Paper & Ink](ink-paper.md) 主打温润印刷出版物与长阅读；**Obsidian Signal** 主打精密工业仪器感（类似 Teenage Engineering / Nothing 审美）——深炭灰底 + 极锐利纯白主读数 + **唯一高纯度信号朱红/橙（`#FF4D1C`）**点亮关键焦点 + 点阵/柱状微图形，彻底告别蓝紫赛博发光。
+- **核心气质**：主打精密工业仪器感（类似 Teenage Engineering / Nothing 审美）——深炭灰底 + 极锐利纯白主读数 + **唯一高纯度信号朱红/橙（`#FF4D1C`）**点亮关键焦点 + 点阵/柱状微图形，彻底告别蓝紫赛博发光。
 
 ---
 
