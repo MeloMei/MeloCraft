@@ -15,6 +15,7 @@ description: Melo's high-bar aesthetic constitution, named theme tokens, motion 
 | 涉及动画、弹窗、展开、手势、滑块、状态切换、加载体验 | [motion/principles.md](motion/principles.md)（5 条动效红线 + 体感词典 + 微观手势精度） |
 | 交付设计稿、做美学审阅或动态验收 | [motion/delivery.md](motion/delivery.md)（L0/L1/L2 分级 + 审阅红线 + 动态验收） |
 | 需要「黑曜信号」深色工业仪器/硬件/仪表盘/Widget 美学 | [taste/themes/obsidian-signal.md](taste/themes/obsidian-signal.md)（深炭灰 + 唯一朱红信号 + 点阵微图形） |
+| 需要「纯白无框极简」消费级 iOS/轻盈 AI 对话浅色美学 | [taste/themes/pure-minimal.md](taste/themes/pure-minimal.md)（纯白画布 + 无框浅灰块 + 字号灰阶分层） |
 | 需要轻量纯 CSS 玻璃/拉丝金属表面材质配方 | [taste/materials/glass-metal.md](taste/materials/glass-metal.md)（8 玻璃 + 2 金属精准 CSS Token） |
 | 需要液态玻璃/折射控件（工具栏、滑块、开关、浮层） | [components/liquid-glass.md](components/liquid-glass.md)（开源原件复用原则 + 5 条防滥用红线） |
 | 设计 AI Chat、多 Agent 编排、MCP/工具配置、Trace 或审批流 | [components/agent-ui-patterns.md](components/agent-ui-patterns.md)（7 条 AI Agent 核心交互模式） |

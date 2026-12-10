@@ -12,6 +12,7 @@
 ## 已沉淀到正库
 - **白模模拟、先组件后整屏、参考第一性原理** → [motion/delivery.md](../motion/delivery.md)
 - **禁 AI 罐头人名与多余废话** → [taste/manifesto.md](../taste/manifesto.md) 第 3 节黑名单
+- **纯白无框极简浅色主题基因** → [taste/themes/pure-minimal.md](../taste/themes/pure-minimal.md)（经 Melo 2026-12-10 三联视觉对比确认，作为独立浅色主题收录，不覆盖深色主题 `Obsidian Signal`）
 
 ## 刻意不放进全局宪法的个人偏好
-- 其个人 `Design DNA` 里的纯白极简约束（禁米白底、禁分割线、禁全大写）属于单一消费级 iOS App 风格取向，不适合写死成全站宪法（会与 [Obsidian Signal](../taste/themes/obsidian-signal.md) 冲突）；若后续采用，只作为独立命名主题收录，不覆盖全局。
+- 其个人 `Design DNA` 里的“禁分割线、禁全大写”仅作用域限定在 `Pure Minimal` 主题内，不写死为全库宪法（以免与深色仪器主题 [Obsidian Signal](../taste/themes/obsidian-signal.md) 冲突）；Figma code layers 与购买 MetalForge 商业组件属于个人工具栈，不写入规范。
