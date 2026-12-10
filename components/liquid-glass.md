@@ -38,6 +38,8 @@ npx shadcn@latest add https://liquidglass.onemorethink.dev/r/liquid-glass.json
 4. **单行统一高度 + 工具操作用图标**：同一工具栏内的所有玻璃控件锁死同一高度阶梯（如统一 `40px` 或 `48px`），传输/编辑动作（播放、撤销、分割）优先用带 `aria-label` 的图标，不在玻璃条里堆长文字或把整句话塞进 `GlassBadge`（`GlassBadge` 仅限一个短词，如 `New`/`Beta`）。
 5. **静止必须停帧 + 必须有纯 CSS 降级**：共享单一渲染上下文，无动画时渲染循环彻底停止（零空闲 GPU 占用）；无 WebGL2 或开启 `prefers-reduced-motion` 时直接回退干净的纯 CSS 样式，绝不白框或掉帧。
 
+> **液态晃动手感技巧（仅限液态/趣味物理控件，高频工具仍守零超调）**：悬停或轻触时故意让 X / Y 轴弹簧频率错拍（如 X 轴 `ω=17, ζ=0.42`、Y 轴 `ω=12, ζ=0.34`），横纵不同步回弹才像液体在晃，而非整块僵硬橡皮弹跳。
+
 ---
 
 ## 3. macOS 26+ 原生 SwiftUI 液态玻璃工程红线（非 Web 路径）
