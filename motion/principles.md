@@ -37,6 +37,7 @@
 - **WebGL 明度层与 CSS 品牌色解耦**：上层 WebGL 光场设 `mix-blend-mode: luminosity` + `isolation: isolate` 只提供动态明度，下层 CSS 锁品牌色相与饱和度（换肤不改 shader，降级不白屏）；暗色细渐变叠极轻高频胶片噪点（Dithering）消除 8-bit 色带。
 - **无限循环流光零冷启动**：循环粒子/流光用负 `animation-delay`（`i * period / N - duration`）错开相位，首帧展开即满轨自然流动，绝不从空白慢慢爬入。
 - **MIT 开源微交互参考标本库**：需要磁吸 Before/After、液化边缘吸附、折痕暂停进度线、物理触感按钮或语音光粒时，优先参考 [yogupro/open-motion](https://github.com/yogupro/open-motion)（MIT 零依赖单文件 HTML + 原理速查手册），不闭门造车。
+- **MIT 特种有机 ASCII 主视觉参考**：需要官网 Hero 氛围背景或动态壁纸级流动 ASCII 视觉（仅限草海/毛发/笔触/水面等方向纹理底图，忌硬边缘主体）时，参考 [yusen-dev/living-ascii](https://github.com/yusen-dev/living-ascii)（等像素密度定向笔画 + 离线按实寸导无缝 MP4，绝不页面常驻实时渲染；详见 [intake/2026-12-11-living-ascii.md](../intake/2026-12-11-living-ascii.md)）。
 
 ---
 
