@@ -9,7 +9,7 @@ A personal, high-bar design system, aesthetic constitution, motion specification
 - [taste/themes/](taste/themes/) — Curated named theme genes with exact tokens and platform primitives ([Obsidian Signal](taste/themes/obsidian-signal.md), [Pure Minimal](taste/themes/pure-minimal.md)).
 - [taste/materials/](taste/materials/) — Zero-dependency surface recipes (starting with [Glass & Metal CSS materials](taste/materials/glass-metal.md)).
 - [motion/principles.md](motion/principles.md) — Five non-negotiable continuity & performance redlines, interaction-feel lexicon, and micro-interaction precision.
-- [components/](components/) — Curated reusable UI primitives and restraint rules ([Liquid Glass](components/liquid-glass.md), [AI Agent UI Patterns](components/agent-ui-patterns.md)).
+- [components/](components/) — Curated reusable UI primitives and restraint rules ([Liquid Glass](components/liquid-glass.md), [AI Agent UI Patterns](components/agent-ui-patterns.md), [Hover Card & Privacy Reveal](components/hover-and-reveal.md)).
 - [intake/](intake/) — Structured distillation notes for every external design/UX inspiration fed into the vault.
 
 ## Philosophy
