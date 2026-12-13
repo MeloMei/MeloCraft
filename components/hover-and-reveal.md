@@ -48,8 +48,16 @@
    - 点开：`hidden → revealed`，直接切真值并去掉模糊；
    - 再点盖回：**先切 `hiding`（保留真值、加回模糊），监听模糊过渡 `finished` 结束后再切回 `hidden` 替换成伪字符**——彻底避免在模糊盖实前闪出一帧乱码。
 3. **配套交互礼仪**：
-   - 用原生 `<button type="button">` 承接点击，配 `aria-label` 与悬浮提示（`Click to reveal` / `Click to hide`）；
+   - 用原生 `<button type="button">` 承接点击，`aria-label` 随状态切换（显示 / 隐藏）；**屏幕上不出现任何“点击显示”类提示文字或悬浮提示**，被遮住这件事靠雾本身说明；
    - 高频复制场景（如 API Key）在遮罩旁提供独立“复制”键，**不揭开明文也能安全复制**；离开页面自动重新盖回。
+
+### 外观：T3 式雾面 + 悬停一道扫光（Melo 2026-12-13 放行的刷题工具实现）
+
+- **只有雾，没有块**：文字本身 `filter: blur(5.5px)` + `user-select: none`；不画格子马赛克、不加灰底块、不加边框。按钮用 `padding: 2px 5px` 配等量负 `margin`，点击热区变大但不挤动布局。
+- **悬停扫光（Melo 点名夸“挺帅”）**：仅在未揭露时，悬停触发一次斜向高光扫过：伪元素宽 `58%`，`linear-gradient(100deg, transparent, rgba(255,255,255,.9) 46%, 强调色 14% 透明度 58%, transparent)`，`skewX(-12deg)`，从 `translateX(-130%)` 到 `260%`，`720ms`，`cubic-bezier(0.2, 0.8, 0.2, 1)`，只动 `transform`。
+- **点击对焦**：`filter` 在 `220ms` 内从 `5.5px` 过渡到 `0`；揭露后旁边的复制键从 `opacity 0 / scale(0.8)` 延迟 `60ms`、`160ms` 内浮现；再点重新起雾。
+- **降级**：`prefers-reduced-motion: reduce` 时去掉扫光，只保留雾和对焦过渡。
+- 高敏感字段（密码、密钥）仍按上面的保形伪字符方案让真值不进 DOM，外观照此处理。
 
 ### 方案 B：需要 Telegram 动态粒子/马赛克雾化感（可选开源复用）
 
