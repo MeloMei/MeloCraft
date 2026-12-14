@@ -1,11 +1,11 @@
-# 组件原语与交互范式：AI Agent 界面（7 条核心模式）
+# 组件原语与交互范式：AI Agent 界面（8 条核心模式）
 
-- **来源提炼**：从 `uistacks.dev`（`nazmijavier/uistacks`）两组 Agent 交互录屏 + MIT 免费组件 `approval-request` 抽离交互结构（只吸收交互范式，不照搬其暗色灰卡片皮肤，详见 [intake/2026-12-08-uistacks-agent-ui.md](../intake/2026-12-08-uistacks-agent-ui.md) 与 [intake/2026-12-08-uistacks-cost-context.md](../intake/2026-12-08-uistacks-cost-context.md)），同时落地 **Trust Calibration（信任校准）**、**Adjustable Autonomy（可调节自主性）** 与 **Mixed-Initiative（混合主动性）**。
+- **来源提炼**：从 `uistacks.dev`（`nazmijavier/uistacks`）两组 Agent 交互录屏 + MIT 免费组件 `approval-request` 抽离交互结构（只吸收交互范式，不照搬其暗色灰卡片皮肤，详见 [intake/2026-12-08-uistacks-agent-ui.md](../intake/2026-12-08-uistacks-agent-ui.md) 与 [intake/2026-12-08-uistacks-cost-context.md](../intake/2026-12-08-uistacks-cost-context.md)），叠加 `@Kubai087` 流式文字入场节律（[intake/2026-12-14-kubai-streaming-text.md](../intake/2026-12-14-kubai-streaming-text.md)），同时落地 **Trust Calibration（信任校准）**、**Adjustable Autonomy（可调节自主性）** 与 **Mixed-Initiative（混合主动性）**。
 - **适用场景**：AI Chat、多 Agent 编排面板、MCP/工具配置页、任务执行进度与审批流、运行链路 Trace 面板。
 
 ---
 
-## 七条核心交互模式（设计 AI 界面必对照）
+## 八条核心交互模式（设计 AI 界面必对照）
 
 | 模式 | 核心痛点 | 正确交互结构 |
 | :--- | :--- | :--- |
@@ -16,6 +16,7 @@
 | **5. 高危动作原位审批（In-Place Approval）** | 全屏大弹窗打断心流，且只写“确定吗”不交代风险后果 | 卡片内写清风险等级、不可逆红字警告与过期倒计时，给 `Allow once / Deny`；决策后**原位平滑收敛成结果态**，留在时间线里可回溯 |
 | **6. 切模型实时算账与超额拦截（Cost Guard）** | 跑一半余额不足才报错，或用户根本不知道换个强模型要贵几倍 | 切换模型分段（如轻模型 vs 旗舰模型）时，Tokens、预估费用与耗时联动刷新，按钮直接报出预估价（`Run for ~$0.42`）；**超出余额时进度条切琥珀告警、原位给 `Top up` 并拦截启动** |
 | **7. 折叠上下文仪表与人话翻译（Context Meter）** | 永远摊开大块 Token 统计占地方，或只给 `183k/200k` 让人算不清还能聊几轮 | 平时收成极简小圆环（如 `42%`），点击才展开 `System / Tools / Files / Chat` 四段构成条，并将剩余额度**直接翻译成剩余对话轮次（如 `17k left, about 5 more turns`）**，高水位切琥珀提示 |
+| **8. 流式文字入场节律（Streaming Cadence）** | 模型硬蹦字刺眼、慢吐字卡顿，或总结吐到一半造成断章误解 | **按场景与吐字速度选粒度**：日常对话用**逐词**（边出边读最高效），长文/总结/正式短回复用**逐句**（一句到齐再现），吐字快放大粒度、慢切**逐字**补流畅；默认视觉用安静的 `Blur in`（原地 `~1.5px` 轻对焦 `400ms`）、`Soft edge`（前沿柔光渐隐）或短回复 `Rise`（`2px` 轻上浮 `500ms`），正文不用花哨的乱码解码或像素碎粒 |
 
 ---
 
@@ -25,4 +26,4 @@
   ```bash
   npx shadcn add https://uistacks.dev/r/approval-request
   ```
-- 非 React 或其他自定义主题直接按上表 7 条结构自绘，不受暗色皮肤束缚。
+- 非 React 或其他自定义主题直接按上表 8 条结构自绘，不受暗色皮肤束缚。
