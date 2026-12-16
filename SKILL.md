@@ -25,7 +25,7 @@ description: Melo's high-bar aesthetic constitution, named theme tokens, motion 
 ## 铁律速览（不读细则也绝不能破）
 
 1. **宁缺毋滥**：只有真正惊艳、经 Melo 明确认可的审美与原语才能收录进正库；“做得还行”的日常产出不充数。
-2. **绝不交付廉价 AI 模板味**：禁止纯黑 `#000000`、禁止蓝黑青红赛博渐变、禁止框套框套娃、禁止在界面里塞“演示/模拟/Mock/Demo”文案。
+2. **绝不交付廉价 AI 模板味**：禁止纯黑 `#000000`、禁止蓝黑青红赛博渐变、禁止框套框套娃、禁止在界面里塞“演示/模拟/Mock/Demo”文案；**界面不言自明**：不写操作提示、字段解释和免责式说明（细则见 [taste/manifesto.md](taste/manifesto.md) 黑名单“防御性过度解释”）。
 3. **静态稿不算完稿**：凡涉及状态切换、展开、弹窗、跳转，必须写清共享元素与进出逆路径。
 4. **动效 5 红线**：防重影（旧前 30% 退、新过半再进）、防跳变（首尾帧零像素重合）、防掉帧（仅动 `transform`/`opacity`）、防锁死（随时可中途打断）、桌面克制（resize 无动画、不缩整窗、悬停不移布局）+ 支持 `Reduce Motion`。
 5. **交互体感优先**：优先用 `Optimistic UI`（先亮后兜底）、`Coyote Time`（操作宽容窗）、`Hitstop`（关键达成瞬间的轻顿/震动）、`Progressive Disclosure`（首屏克制，复杂项按需露）和 `Information Scent`（用用户脑子里的词）。
